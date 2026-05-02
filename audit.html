@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>Audit jurnali</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>📋 Audit jurnali</h2>
+    <div class="grid" style="grid-template-columns:1fr;">
+        {% for log in logs %}
+        <div class="alert-info" style="margin-bottom:0.5rem;">
+            🕒 {{ log.timestamp }} &nbsp;|&nbsp; 👤 {{ log.username }} &nbsp;|&nbsp; 📌 {{ log.action }}
+        </div>
+        {% endfor %}
+    </div>
+    <a href="{{ url_for('admin_users') }}" class="link">⬅️ Orqaga</a>
+</div>
+</body></html>

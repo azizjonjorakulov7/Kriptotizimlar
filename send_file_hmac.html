@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>HMAC fayl yuborish</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>📎 HMAC bilan fayl yuborish</h2>
+    <div class="alert-info">Faylning HMAC qiymati hisoblanadi. Qabul qiluvchi faylni tekshirishi mumkin.</div>
+    <form method="post" enctype="multipart/form-data">
+        <input name="to_user" placeholder="👤 Qabul qiluvchi (username)" required>
+        <input type="file" name="file" required>
+        <button type="submit">📤 Yuborish</button>
+    </form>
+    {% if error %}<div class="alert-error">{{ error }}</div>{% endif %}
+    <a href="/dashboard" class="link">⬅️ Dashboardga qaytish</a>
+</div>
+</body></html>

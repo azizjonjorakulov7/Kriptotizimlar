@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><title>Superadmin paneli</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>⭐ Superadmin paneli</h2>
+    <div class="grid">
+        <a href="{{ url_for('admin_users') }}" class="card">👥 Barcha foydalanuvchilar</a>
+        <a href="{{ url_for('admin_audit') }}" class="card">📋 Audit jurnali</a>
+        <a href="{{ url_for('admin_stats') }}" class="card">📊 Statistika</a>
+        <a href="{{ url_for('admin_clear_audit') }}" class="card" onclick="return confirm('Audit jurnali tozalansinmi?')">🗑️ Audit tozalash</a>
+        <a href="{{ url_for('dashboard') }}" class="card">⬅️ Asosiy dashboard</a>
+    </div>
+</div>
+</body></html>

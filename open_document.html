@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><title>Hujjatni ochish</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>🔓 "{{ doc.filename }}" hujjatini ochish</h2>
+    <div class="alert-info">
+        <strong>📖 Tiklash uchun kamida 2 ta ulush kerak.</strong><br>
+        Ulushlarni email orqali olasiz. Formaga (x, y) qiymatlarini kiriting.
+    </div>
+    <form method="post">
+        <label>1-ulush:</label>
+        <input name="x1" placeholder="x1" required style="width:48%; display:inline-block;"> 
+        <input name="y1" placeholder="y1" required style="width:48%; display:inline-block;">
+        <label>2-ulush:</label>
+        <input name="x2" placeholder="x2" required style="width:48%; display:inline-block;"> 
+        <input name="y2" placeholder="y2" required style="width:48%; display:inline-block;">
+        <button type="submit">🔑 Sirni tiklash va hujjatni yuklab olish</button>
+    </form>
+    {% if error %}<div class="alert-error">{{ error }}</div>{% endif %}
+    <a href="/my_documents" class="link">⬅️ Orqaga</a>
+</div>
+</body></html>

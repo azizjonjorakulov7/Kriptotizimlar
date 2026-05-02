@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html><head><title>Statistika</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    .stats-grid {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+    }
+    .stat-card {
+        background: rgba(15, 23, 42, 0.7);
+        border-radius: 32px;
+        padding: 1.5rem;
+        min-width: 180px;
+        text-align: center;
+        border: 1px solid rgba(0,212,255,0.3);
+        transition: 0.2s;
+        backdrop-filter: blur(8px);
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: 0 10px 25px -5px rgba(0,212,255,0.2);
+    }
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #fff, var(--primary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        line-height: 1.2;
+    }
+    .stat-label {
+        font-size: 1.1rem;
+        margin-top: 0.5rem;
+        color: #cbd5e1;
+    }
+    .chart-container {
+        background: rgba(15, 23, 42, 0.5);
+        border-radius: 32px;
+        padding: 1.5rem;
+        margin: 2rem 0;
+        border: 1px solid #2d3a4a;
+    }
+    canvas {
+        max-height: 300px;
+        width: 100%;
+    }
+    .back-btn {
+        display: inline-block;
+        margin-top: 1rem;
+        background: rgba(0,212,255,0.2);
+        padding: 0.6rem 1.2rem;
+        border-radius: 40px;
+        color: var(--primary);
+        text-decoration: none;
+        transition: 0.2s;
+    }
+    .back-btn:hover {
+        background: rgba(0,212,255,0.4);
+        transform: translateX(-5px);
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>📊 Tizim statistikasi</h2>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ users }}</div>
+            <div class="stat-label">👥 Foydalanuvchilar</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ docs }}</div>
+            <div class="stat-label">📁 Hujjatlar</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ msgs }}</div>
+            <div class="stat-label">💬 Xabarlar</div>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <h3 style="text-align:center; margin-bottom:1rem;">📈 So‘nggi 7 kunlik faollik</h3>
+        <canvas id="activityChart"></canvas>
+    </div>
+
+    <div style="text-align:center;">
+        <a href="{{ url_for('admin_users') }}" class="back-btn">⬅️ Admin panelga qaytish</a>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const ctx = document.getElementById('activityChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ labels|tojson }},
+                datasets: [{
+                    label: 'Audit yozuvlari soni',
+                    data: {{ activity|tojson }},
+                    backgroundColor: 'rgba(0, 212, 255, 0.2)',
+                    borderColor: '#00d4ff',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#00d4ff',
+                    pointBorderColor: '#0a0f1c',
+                    pointRadius: 5,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { labels: { color: '#e2e8f0' } }
+                },
+                scales: {
+                    y: { ticks: { color: '#e2e8f0', stepSize: 1 }, grid: { color: '#2d3a4a' } },
+                    x: { ticks: { color: '#e2e8f0' }, grid: { color: '#2d3a4a' } }
+                }
+            }
+        });
+    })();
+</script>
+</body></html>

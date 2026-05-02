@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><title>Mening hujjatlarim</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>📂 Shifrlangan hujjatlar</h2>
+    {% if docs %}
+        <div class="grid">
+        {% for doc in docs %}
+            <div class="card">
+                <strong>🔓 {{ doc.filename }}</strong>
+                <div style="margin-top: 8px; font-size:0.8rem;">{{ doc.created_at[:19] }}</div>
+                <div style="margin-top: 12px;">
+                    <a href="/open/{{ doc.id }}" class="btn-small">🔓 Ochish</a>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert-info">Siz hali hech qanday hujjat yuklamagansiz.</div>
+    {% endif %}
+    <a href="/dashboard" class="link">⬅️ Dashboardga qaytish</a>
+</div>
+</body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><title>Admin – Foydalanuvchilar</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>👑 Foydalanuvchilarni boshqarish</h2>
+    <table class="user-table">
+        <tr><th>ID</th><th>Username</th><th>Rol</th><th>Yaratilgan</th><th>Amallar</th></tr>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.role }}</td>
+            <td>{{ u.created_at[:19] if u.created_at else '-' }}</td>
+            <td>
+                {% if u.username != 'superadmin' or session.role == 'superadmin' %}
+                    <a href="{{ url_for('admin_change_role', user_id=u.id) }}" class="btn-small">🔄 Rol</a>
+                    <a href="{{ url_for('admin_reset_password', user_id=u.id) }}" class="btn-small">🔑 Parol</a>
+                    <a href="{{ url_for('admin_clear_user_docs', user_id=u.id) }}" class="btn-small" onclick="return confirm('Barcha hujjatlar o‘chirilsinmi?')">🗑️ Hujjatlar</a>
+                    <a href="{{ url_for('admin_delete_user', user_id=u.id) }}" class="btn-small" onclick="return confirm('Foydalanuvchi o‘chirilsinmi?')">🗑️ O‘chirish</a>
+                {% else %}
+                    <span class="btn-small disabled">⭐ Himoyalangan</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <div style="margin-top:20px;">
+        <a href="{{ url_for('admin_stats') }}" class="btn" style="background: #17a2b8; width:auto;">📊 Statistika</a>
+        <a href="{{ url_for('admin_clear_audit') }}" class="btn" style="background:#dc3545; width:auto;" onclick="return confirm('Audit jurnali tozalansinmi?')">🗑️ Audit tozalash</a>
+        <a href="{{ url_for('dashboard') }}" class="btn" style="background: #555; width:auto;">⬅️ Dashboard</a>
+    </div>
+</div>
+</body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><title>Dashboard</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container dashboard-container">
+    <h2>📊 Dashboard</h2>
+    <p><span class="badge">{{ role.upper() }}</span> 👋 Xush kelibsiz, <strong>{{ username }}</strong>!</p>
+
+    <div class="two-columns">
+        <!-- Chap ustun -->
+        <div class="left-col">
+            <div class="block-title">🔐 Asosiy operatsiyalar</div>
+            <div class="dashboard-links">
+                <a href="/upload" class="card">📁 Shamir hujjat yuklash</a>
+                <a href="/my_documents" class="card">📂 Mening hujjatlarim</a>
+                <a href="/send_hmac_message" class="card">📨 HMAC xabar yuborish</a>
+                <a href="/send_rsa_message" class="card">✍️ RSA xabar yuborish</a>
+                <a href="/send_file_hmac" class="card">📎 HMAC fayl yuborish</a>
+                <a href="/send_file_rsa" class="card">🔏 RSA fayl yuborish</a>
+                <a href="/view_messages" class="card">📥 Xabarlarni ko‘rish</a>
+                <a href="/demo/crypto" class="card">🔐 HMAC+RSA demo</a>
+            </div>
+        </div>
+
+        <!-- O‘ng ustun -->
+        <div class="right-col">
+            <div class="block-title">👥 Boshqaruv</div>
+            <div class="dashboard-links">
+                {% if role in ['admin', 'superadmin'] %}
+                <a href="/admin/users" class="card">👑 Admin panel (foydalanuvchilar)</a>
+                <a href="/admin/audit" class="card">📋 Audit jurnali</a>
+                {% endif %}
+                {% if role == 'superadmin' %}
+                <a href="/admin/super" class="card">⭐ Superadmin paneli</a>
+                {% endif %}
+                <a href="/logout" class="card logout-card">🚪 Chiqish</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><title>Xabarlar</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>📥 Mening xabarlarim</h2>
+    {% if messages %}
+        {% for typ, sender, content, valid, ts in messages %}
+        <div class="card" style="margin-bottom:1rem;">
+            <div><strong>👤 {{ sender }}</strong> <span class="badge">{{ typ }}</span> <span style="float:right;">{{ ts[:19] }}</span></div>
+            <div style="margin-top:8px;">{{ content }}</div>
+            <div class="alert-{{ 'success' if valid else 'error' }}" style="margin-top:10px;">
+                {% if valid %}✅ Xabar haqiqiy va o‘zgarmagan{% else %}❌ Xabar buzilgan yoki imzo noto‘g‘ri{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert-info">Sizga hali hech qanday xabar kelmagan.</div>
+    {% endif %}
+    <a href="/dashboard" class="link">⬅️ Dashboardga qaytish</a>
+</div>
+</body></html>

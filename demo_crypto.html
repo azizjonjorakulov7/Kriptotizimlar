@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><title>HMAC + RSA demo</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container">
+    <h2>🔐 HMAC + RSA birgalikda</h2>
+    <div class="alert-info">1. Xabar yozing – HMAC va RSA imzo yaratiladi.<br>2. Xabarni o‘zgartirib, tekshirish tugmasini bosing – natijani kuzating.</div>
+    <form method="post">
+        <textarea name="message" rows="3" placeholder="Xabar matni" required>{{ original_msg }}</textarea>
+        <button type="submit" name="action" value="generate">🔐 HMAC + RSA imzo yaratish</button>
+    </form>
+    {% if hmac_val and rsa_sig %}
+    <div class="alert-success"><strong>Yaratilgan HMAC:</strong><br><code>{{ hmac_val }}</code><br><strong>RSA imzo:</strong><br><code>{{ rsa_sig[:80] }}...</code></div>
+    <hr>
+    <form method="post">
+        <input type="hidden" name="original_msg" value="{{ original_msg }}">
+        <input type="hidden" name="stored_hmac" value="{{ hmac_val }}">
+        <input type="hidden" name="stored_rsa" value="{{ rsa_sig }}">
+        <textarea name="modified_msg" rows="3">{{ original_msg }}</textarea>
+        <button type="submit" name="action" value="verify">🔍 Tekshirish</button>
+    </form>
+    {% endif %}
+    {% if result %}<div class="alert-{{ 'success' if '✅' in result else 'error' }}">{{ result }}</div>{% endif %}
+    <a href="/dashboard" class="link">⬅️ Orqaga</a>
+</div>
+</body></html>
